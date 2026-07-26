@@ -9,6 +9,9 @@
        width="170" />
 </a>
 
+[Github](https://github.com/RealKai295/SlashString)
+[Local Git](https://git.kai295.me/RealKai295/SlashString)
+
 Recent **Minecraft Java** updates have closed several **string** and **tripwire** duplication tricks that farms and players used for years. If your world just lost that supply, **SlashString** is a fair replacement: one command, and **you** set how much string they get and how often, with no exploits involved.
 
 ---
