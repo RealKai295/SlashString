@@ -9,5 +9,5 @@ load: POSTWORLD
 
 commands:
   string:
-    description: Receive string from the server, or reload config
-    usage: /string | /string reload
+    description: Receive string from the server, clear string, or reload config
+    usage: /string | /string clear [player] | /string reload

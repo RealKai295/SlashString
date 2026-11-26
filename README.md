@@ -41,6 +41,8 @@ You need a **Paper** (or Paper-style) Minecraft server. The plugin is built for 
 | Command | Who can use it? |
 |---------|------------------|
 | **`/string`** | Players in the world. They get string according to your settings. |
+| **`/string clear`** | Players in the world. Removes all string from their own inventory. |
+| **`/string clear <player>`** | The **server console** always works. **Players** must be a **server operator** (opped). Removes all string from that online player's inventory. |
 | **`/string reload`** | The **server console** always works. **Players** must be a **server operator** (opped) to reload. |
 
 Reloading applies changes from your config and message files **without** restarting the whole server.

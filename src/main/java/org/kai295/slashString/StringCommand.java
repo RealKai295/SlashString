@@ -7,6 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.bukkit.Bukkit;
 
 import java.util.Map;
 import java.util.UUID;
@@ -50,6 +51,41 @@ public final class StringCommand implements CommandExecutor {
             plugin.reloadConfig();
             plugin.getMessages().reload();
             plugin.getMessages().send(sender, "reload.success");
+            return true;
+        }
+
+        if (args.length >= 1 && "clear".equalsIgnoreCase(args[0])) {
+            if (args.length > 2) {
+                plugin.getMessages().send(sender, "clear.usage");
+                return true;
+            }
+            Player target;
+            if (args.length == 2) {
+                if (sender instanceof Player player && !player.isOp()) {
+                    plugin.getMessages().send(sender, "clear.no-permission");
+                    return true;
+                }
+                target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) {
+                    plugin.getMessages().send(sender, "clear.player-not-found", "player", args[1]);
+                    return true;
+                }
+            } else if (sender instanceof Player player) {
+                target = player;
+            } else {
+                plugin.getMessages().send(sender, "clear.usage");
+                return true;
+            }
+            int removed = target.getInventory().all(Material.STRING).values().stream()
+                    .mapToInt(ItemStack::getAmount).sum();
+            target.getInventory().remove(Material.STRING);
+            if (target.equals(sender)) {
+                plugin.getMessages().send(sender, "clear.cleared-self", "amount", String.valueOf(removed));
+            } else {
+                plugin.getMessages().send(sender, "clear.cleared-other",
+                        "amount", String.valueOf(removed),
+                        "player", target.getName());
+            }
             return true;
         }
 

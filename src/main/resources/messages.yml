@@ -7,6 +7,13 @@ general:
   unknown-subcommand: "&7Unknown subcommand. Use &e/string&7 to claim string, or &e/string reload&7 to reload the config."
   console-not-player: "&7Only in-game players can claim string with &e/string&7. To reload settings, run &e/string reload&7 from here."
 
+clear:
+  usage: "&7Use &e/string clear&7 to clear your own string. Operators can use &e/string clear <player>&7."
+  no-permission: "&cOnly operators can clear another player's string."
+  player-not-found: "&cPlayer &e{player}&c is not online."
+  cleared-self: "&aRemoved &e{amount} string&a from your inventory."
+  cleared-other: "&aRemoved &e{amount} string&a from &e{player}&a's inventory."
+
 cooldown:
   active: "&cThat command is on cooldown.&7 Come back in &e{time}&7."
 
